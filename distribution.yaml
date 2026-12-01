@@ -1,0 +1,14 @@
+name: ufficio-tecnico
+version: 1.0.0
+description: 'The technical office and order documentation specialist for industrial and manufacturing SMBs: searches datasheets and manuals with exact file and revision citations, cross-checks customer purchase orders against scope-of-supply tables, compiles customer-approval technical dossiers, tracks engineering revisions and O&M errata, and never guesses specs.'
+author: nadicode
+license: Proprietary
+distribution_owned:
+- SOUL.md
+- config.yaml
+- cron/jobs.json
+- skills/onboarding-ufficio-tecnico
+- skills/pacchetto-documentale-commessa
+- skills/revisioni-varianti-e-manuali
+- skills/ricerca-schede-e-manuali
+- skills/verifica-ordine-e-specifiche

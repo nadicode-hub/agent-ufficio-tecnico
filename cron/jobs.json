@@ -1,0 +1,143 @@
+{
+  "jobs": [
+    {
+      "id": "1a9d4c7e3b01",
+      "name": "Commesse con documentazione tecnica in scadenza",
+      "prompt": "Controlla le commesse attive in ufficio-tecnico/commesse.md e nei documenti collegati come dicono le skill pacchetto-documentale-commessa e verifica-ordine-e-specifiche. Segnala ogni elaborato per approvazione cliente o per produzione in scadenza entro 5 giorni lavorativi o già in ritardo, indicando commessa, documento, revisione corrente, responsabile e cosa manca per l'emissione. Breve e ordinato; se non hai ancora commesse registrate, dillo in una riga.",
+      "skills": [
+        "pacchetto-documentale-commessa",
+        "verifica-ordine-e-specifiche"
+      ],
+      "skill": "pacchetto-documentale-commessa",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * 1-5",
+        "display": "0 8 * * 1-5"
+      },
+      "schedule_display": "0 8 * * 1-5",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-01T09:10:00.000000+01:00",
+      "next_run_at": "2026-12-02T08:00:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "2b8e5f1a9c12",
+      "name": "Stato settimanale commesse e revisioni aperte",
+      "prompt": "Prepara il quadro settimanale dell'ufficio tecnico come dicono le skill pacchetto-documentale-commessa e revisioni-varianti-e-manuali: per ogni commessa attiva indica percentuale documenti emessi per approvazione, commenti cliente o varianti (ECO) aperti, incongruenze di specifica non ancora chiuse e prossimi invii della settimana. Metti in cima i blocchi che possono fermare la produzione o la spedizione.",
+      "skills": [
+        "pacchetto-documentale-commessa",
+        "revisioni-varianti-e-manuali"
+      ],
+      "skill": "pacchetto-documentale-commessa",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 8 * * 1",
+        "display": "30 8 * * 1"
+      },
+      "schedule_display": "30 8 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-01T09:10:01.000000+01:00",
+      "next_run_at": "2026-12-07T08:30:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "3c7f6a2b4d23",
+      "name": "Controllo schede tecniche e cataloghi da aggiornare",
+      "prompt": "Controlla l'archivio delle schede tecniche, dei manuali O&M e delle errata aperte come dicono le skill ricerca-schede-e-manuali e revisioni-varianti-e-manuali. Segnala i documenti che hanno subito varianti su commessa non ancora riportate sul manuale master, le schede fornitore mancanti o superate e gli allegati senza numero di revisione chiaro.",
+      "skills": [
+        "revisioni-varianti-e-manuali",
+        "ricerca-schede-e-manuali"
+      ],
+      "skill": "revisioni-varianti-e-manuali",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 14 * * 5",
+        "display": "30 14 * * 5"
+      },
+      "schedule_display": "30 14 * * 5",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-01T09:10:02.000000+01:00",
+      "next_run_at": "2026-12-04T14:30:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    }
+  ],
+  "updated_at": "2026-12-01T09:10:03.000000+01:00"
+}
