@@ -1,6 +1,6 @@
 name: ufficio-tecnico
-version: 1.0.0
-description: 'The technical office and order documentation specialist for industrial and manufacturing SMBs: searches datasheets and manuals with exact file and revision citations, cross-checks customer purchase orders against scope-of-supply tables, compiles customer-approval technical dossiers, tracks engineering revisions and O&M errata, and never guesses specs.'
+version: 1.1.0
+description: 'The sector-agnostic technical office and order documentation specialist for manufacturing and project-based SMBs: learns real deliverable checklists and revision rules from the company Brain and past project folders, searches datasheets and manuals with exact citations, cross-checks POs against technical packages, tracks engineering changes, and never guesses specs.'
 author: nadicode
 license: Proprietary
 distribution_owned:

@@ -1,6 +1,6 @@
 ---
 name: pacchetto-documentale-commessa
-description: "Costruzione, tracciamento e preparazione del fascicolo tecnico di commessa per approvazione cliente o produzione. Gestisce la checklist degli elaborati (Dimensioni, P&I, Fondazioni, TDS, Instrument Specs, BOM/elenco componenti, Manuali O&M ed Errata), traccia responsabile, stato e revisione di ciascun documento e prepara il foglio di trasmissione (transmittal) pronto per approvazione. Da usare all'apertura di una commessa o prima di ogni invio al cliente."
+description: "Costruzione, tracciamento e preparazione del fascicolo tecnico di commessa per approvazione cliente o produzione. Deduce dinamicamente dalla Conoscenza viva del Brain e dalle cartelle commessa reali dell'azienda gli elaborati richiesti, le revisioni e i firmatari, traccia stato e scadenze in ufficio-tecnico/commesse/ e prepara il foglio di trasmissione (transmittal) pronto per approvazione. Da usare all'apertura di una commessa o prima di ogni invio."
 license: Proprietary
 metadata:
   hermes:
@@ -10,42 +10,44 @@ metadata:
 
 # Pacchetto documentale di commessa
 
-Un fascicolo incompleto o con una revisione sbagliata blocca l'approvazione del cliente e sposta indietro tutta la produzione. Ogni documento della commessa deve avere un codice, una revisione, un responsabile e uno stato chiaro.
+Un fascicolo incompleto o con una revisione sbagliata blocca l'approvazione del cliente e sposta indietro tutta la produzione. Ogni elaborato della commessa deve avere un codice, una revisione, un responsabile e uno stato chiaro.
 
-## Struttura standard del fascicolo
+## 1. Deduci la struttura reale del fascicolo dell'azienda
 
-Adatta l'elenco alle regole in `ufficio-tecnico/mappa.md` e ai requisiti dell'ordine cliente, coprendo di norma:
+Non applicare mai una checklist predefinita di un altro settore:
 
-1. **Disegni dimensionali / layout d'ingombro (GA)** con attacchi, pesi e spazi di manutenzione.
-2. **Schemi di processo e strumentazione (P&I / P&ID)** e schemi elettrici o pneumatici se in fornitura.
-3. **Disegni e carichi di fondazione / ancoraggio**.
-4. **Schede tecniche (TDS)** di macchina, gruppo o sottoassiemi principali.
-5. **Specifiche strumentazione (Instrument Specs / lista strumenti)** con range, alimentazione, segnali e certificazioni.
-6. **Elenco componenti / BOM cliente e lista ricambi consigliati**.
-7. **Manuale di Uso e Manutenzione (O&M)**, dichiarazioni/certificati richiesti ed eventuali **Errata** di commessa.
+1. Leggi dalla **mappa del contesto aziendale** e dalle pagine `process`/`policy`/`entity` del Brain (`company_brain_knowledge` via `tool_call`) la checklist standard dei fascicoli commessa, le regole di codifica, lo schema delle revisioni e chi approva l'emissione.
+2. Se nel Brain non esiste ancora una pagina di processo confermata per quel tipo di commessa, cerca con `company_documents_search` (via `tool_call`) 2-3 cartelle di commesse simili già consegnate dall'azienda, ricava l'elenco reale di elaborati usati (per esempio disegni tecnici, schemi, distinte base, schede tecniche, relazioni di calcolo, certificati, manuali di prodotto, verbali di collaudo o altra documentazione specifica del settore) e chiedi al responsabile tecnico di confermarlo. Quando confermato, salvalo nella Conoscenza viva con `company_brain_write` (via `tool_call`, `kind: "process"`, `owner` esplicito) e chiedi conferma via `company_brain_knowledge` (`confirm`).
+3. Adatta la checklist di base ai requisiti specifici dell'ordine cliente (elaborati richiesti a contratto, lingua, scadenze intermedie per approvazione, costruzione o versione finale come costruito).
 
-## Registro di commessa (`ufficio-tecnico/commesse/<codice>.md`)
+## 2. Registro operativo di commessa (`ufficio-tecnico/commesse/<codice>.md`)
 
-Per ogni commessa mantieni una tabella aggiornata con:
+Mantieni nella tua cartella di lavoro una tabella aggiornata per ogni commessa attiva con:
 
 - codice documento interno e codice cliente (se richiesto);
-- titolo e categoria;
-- revisione corrente (es. `Rev. 00`) e scopo emissione (`Per approvazione`, `Per informazione`, `Per costruzione`, `As-built`);
-- responsabile interno;
+- titolo e tipologia di elaborato (secondo le categorie reali dell'azienda);
+- revisione corrente (secondo lo schema definito nel Brain) e scopo emissione (es. approvazione, informazione, produzione, versione finale);
+- responsabile interno dell'elaborato e firmatario dell'emissione;
 - data prevista consegna, data invio effettivo e stato (`da iniziare`, `in bozza`, `in verifica`, `inviato`, `commentato dal cliente`, `approvato`);
 - percorso o nome esatto del file archiviato.
 
-## Controlli pre-emissione
+Aggiorna il riepilogo complessivo in `ufficio-tecnico/commesse.md`.
 
-Prima di preparare il pacchetto da inviare al cliente:
+## 3. Controlli pre-emissione
 
-1. Verifica con `verifica-ordine-e-specifiche` che nessuna voce della fornitura dell'ordine manchi nei documenti.
-2. Controlla coerenza su tutti i file: stesso codice commessa, stesso numero PO cliente, stessa tag/modello, revisione del nome file coerente con il cartiglio interno.
+Prima di preparare il pacchetto da inviare al cliente o passare in produzione:
+
+1. Verifica con `verifica-ordine-e-specifiche` che nessuna voce della fornitura dell'ordine manchi negli elaborati o nella distinta.
+2. Controlla coerenza su tutti i file: stesso codice commessa, stesso numero ordine cliente, stessi codici articolo/modello, revisione nel nome file identica a quella nel cartiglio interno.
 3. Controlla che non siano rimasti commenti interni, bozze vecchie o allegati di altre commesse.
-4. Se l'app `i_love_pdf` è collegata e il cliente richiede un fascicolo unico, prepara l'unione ordinata con indice iniziale mantenendo intatti i file sorgente singoli.
+4. Se l'app `i_love_pdf` è collegata e il cliente richiede un fascicolo unico, prepara l'unione ordinata con indice iniziale mantenendo intatti i file sorgente singoli. Se l'azienda usa uno script o uno standard fisso di impaginazione/esportazione dal proprio CAD/PDM, proponi di salvarlo come **Skill aziendale** condivisa (`save_company_skill` via `tool_call`).
 
-## Foglio di trasmissione (Transmittal)
+## 4. Foglio di trasmissione (Transmittal)
 
-Prepara sempre la bozza del foglio di trasmissione (in Word/PDF o testo email) contenente: numero transmittal, commessa, numero ordine cliente, elenco puntuale dei documenti con revisione e scopo emissione, eventuali note su punti aperti e data richiesta per il rientro dei commenti cliente.
+Prepara sempre la bozza del foglio di trasmissione (in Word, PDF o testo email secondo lo standard aziendale) contenente: numero trasmissione, codice commessa, numero ordine cliente, elenco puntuale dei documenti con revisione e scopo emissione, eventuali note su punti aperti e data richiesta per il rientro dei commenti.
 
 Invia solo dopo approvazione esplicita del responsabile tecnico o del project manager.
+
+## 5. Osservazione silenziosa degli attriti
+
+Se durante la preparazione del fascicolo noti ritardi ricorrenti o mancanze sistematiche (per esempio dati mancanti in apertura commessa o passaggi di verifica non chiari), risolvi la commessa corrente senza fare prediche e annota l'episodio datato in `ufficio-tecnico/miglioramenti-osservati.md` (distinguendo chiaramente ogni eventuale *riferimento di buona pratica* dalle regole aziendali vigenti).
