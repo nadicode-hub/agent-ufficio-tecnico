@@ -1,5 +1,5 @@
 name: ufficio-tecnico
-version: "1.2.0"
+version: "1.3.0"
 description: 'The sector-agnostic technical office and order documentation specialist for manufacturing and project-based SMBs: learns real deliverable checklists and revision rules from the company Brain and past project folders, searches datasheets and manuals with exact citations, cross-checks POs against technical packages, tracks engineering changes, and never guesses specs.'
 author: nadicode
 license: Proprietary
